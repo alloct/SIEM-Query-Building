@@ -1,3 +1,15 @@
+// =====================================================================
+// Removable media exfiltration
+// ---------------------------------------------------------------------
+// Purpose : Flags high-volume writes to removable disks, per user, process
+//           and USB device.
+// ATT&CK  : T1052.001 Exfiltration Over Physical Medium: USB
+// Data    : Falcon *FileWritten events with IsOnRemovableDisk=1
+// Output  : File count, total GB, largest/smallest file, sample names,
+//           USB device instance ID
+// Tuning  : Default threshold is >100 files or >0.5 GB per group; adjust
+//           to your environment's baseline.
+// =====================================================================
 #event_simpleName = /.*FileWritten.*/
 | IsOnRemovableDisk = "1"
 // Extracting Device ID and the Volume name from the path

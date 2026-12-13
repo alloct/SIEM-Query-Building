@@ -1,3 +1,16 @@
+// =====================================================================
+// Windows brute force / password spraying
+// ---------------------------------------------------------------------
+// Purpose : Groups failed and successful logons by target, source and user,
+//           then scores severity (a success after many failures is CRITICAL)
+//           and attack speed.
+// ATT&CK  : T1110.001 Password Guessing; T1110.003 Password Spraying
+// Data    : Falcon UserLogonFailed2 and UserLogon
+//           (logon types 2, 3, 8, 10)
+// Output  : Severity, source/target/user, counts, logon types, speed, window
+// Tuning  : Replace the "sample" placeholders with your service accounts;
+//           the failed-attempt threshold is set below (default 15).
+// =====================================================================
 #repo="base_sensor" 
 (#event_simpleName="UserLogonFailed2" OR #event_simpleName="UserLogon")
 | in(field=LogonType, values=[2, 3, 8, 10])

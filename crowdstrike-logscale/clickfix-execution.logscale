@@ -1,4 +1,16 @@
-// Clickfix detection
+// =====================================================================
+// ClickFix / paste-and-run execution
+// ---------------------------------------------------------------------
+// Purpose : Finds LOLBins started directly by explorer.exe (Win+R or the
+//           Explorer address bar) with download or obfuscation patterns on
+//           the command line: the pattern of ClickFix / fake-CAPTCHA lures.
+// ATT&CK  : T1204.004 User Execution: Malicious Copy and Paste
+//           T1059.001 PowerShell; T1218 System Binary Proxy Execution
+// Data    : Falcon ProcessRollup2
+// Output  : One row per unique command line, with a Process Explorer link
+// Tuning  : Admins who launch tools from Run can be noisy; scope by host
+//           group or exclude known admin accounts.
+// =====================================================================
 #event_simpleName=ProcessRollup2 ParentBaseFileName=explorer.exe
 |in(field="FileName",ignoreCase=true, values=[
     *powershell*,*pwsh*,*cmd*,*mshta*,*wscript*,*cscript*,

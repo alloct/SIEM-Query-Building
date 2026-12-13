@@ -1,4 +1,15 @@
-// Cloud Exfiltration Hunt
+// =====================================================================
+// Cloud storage exfiltration hunt
+// ---------------------------------------------------------------------
+// Purpose : Hunt (not an alert). Ranks endpoints by cloud-storage
+//           activity across DNS lookups, sync-client processes, sync-client
+//           network connections and files written into sync folders.
+// ATT&CK  : T1567.002 Exfiltration Over Web Service: to Cloud Storage
+// Data    : Falcon DnsRequest, ProcessRollup2, NetworkConnectIP4, FileWritten
+// Output  : Event count + up to 100 sample details per host and activity
+// Tuning  : Remove sanctioned providers (e.g. OneDrive) from the regexes;
+//           filter activity types at the bottom of the query.
+// =====================================================================
 #repo="base_sensor"
 #event_simpleName=/^(NetworkConnectIP4|DnsRequest|ProcessRollup2|FileWritten)$/ // Modify as needed
 // Filter early using tag fields for best performance
